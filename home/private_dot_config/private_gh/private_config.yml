@@ -9,8 +9,12 @@ pager: less
 # Aliases allow you to create nicknames for gh commands
 aliases:
     r: repo
-    rel: release
+    rv: run view
+    rl: run list
     i: issue
+    ic: issue create
+    pc: pr create
+    pco: pr checkout
     b: browse
     sc: secret
     cm: config
@@ -19,6 +23,7 @@ aliases:
     rdka: repo deploy-key add
     rl: repo list
     re: repo edit
+    ff: '!set -- $(gh pr view "$1" --json baseRefName,headRefOid -q "\"\(.baseRefName) \(.headRefOid)\""); gh api -X PATCH "repos/{owner}/{repo}/git/refs/heads/$1" -f sha="$2" -F force=false'
 # The path to a unix socket through which send HTTP connections. If blank, HTTP traffic will be handled by net/http.DefaultTransport.
 http_unix_socket:
 # What web browser gh should use when opening URLs. If blank, will refer to environment.

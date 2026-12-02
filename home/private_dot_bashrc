@@ -56,6 +56,11 @@ export PATH=$PATH:~/.local/bin:~/bin:/usr/local/go/bin:~/go/bin:~/.cargo/bin:~/.
 # More nvm initialization
 [ -f /usr/share/nvm/init-nvm.sh ] && source /usr/share/nvm/init-nvm.sh
 
+# Nix initialization
+if [ -e "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
+  . "$HOME/.nix-profile/etc/profile.d/nix.sh"
+fi
+
 # Cleanup handler for exit
 function leave() {
     echo ""

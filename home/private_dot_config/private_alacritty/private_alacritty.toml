@@ -149,7 +149,7 @@ multiplier = 3
 
 [terminal.shell]
 args = ["--login"]
-program = "/usr/bin/bash"
+program = "bash"
 
 [window]
 dynamic_padding = true

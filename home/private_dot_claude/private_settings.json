@@ -37,6 +37,8 @@
       "Bash(wget *)",
       "Bash(gpg *)",
       "Bash(sudo *)",
+      "Bash(dua *)",
+      "Bash(nixos-*)",
       "Read(~/.ssh/**)",
       "Edit(~/.ssh/**)",
       "Bash(cat *.ssh/**)",

@@ -50,8 +50,10 @@ alias gbv "git branch -v"
 alias gsh "git stash"
 alias gshp "git stash pop"
 alias gplo "git pull origin"
+alias gplu "git pull upstream"
 alias gplk "git pull kt"
 alias gpso "git push origin"
+alias gpsu "git push upstream"
 alias gpsk "git push kt"
 
 # Chezmoi aliases
@@ -81,21 +83,18 @@ alias nus "npm update --save"
 alias nisd "npm install --save-dev"
 alias nusd "npm update --save-dev"
 
-# Systemctl aliases
+# systemctl aliases
 alias ss "systemctl status"
+set -l systemctl "sudo systemctl"
 if fish_is_root_user
-    alias sr "systemctl restart"
-    alias srl "systemctl reload"
-    alias sd "systemctl daemon-reload"
-    alias st "systemctl start"
-    alias sp "systemctl stop";
-else;
-    alias sr "sudo systemctl restart"
-    alias srl "sudo systemctl reload"
-    alias sd "sudo systemctl daemon-reload"
-    alias st "sudo systemctl start"
-    alias sp "sudo systemctl stop";
+    set systemctl "systemctl"
 end
+
+alias sr "$systemctl restart"
+alias srl "$systemctl reload"
+alias sd "$systemctl daemon-reload"
+alias st "$systemctl start"
+alias sp "$systemctl stop"
 
 # Systemctl aliases
 alias ss "sudo systemctl status"
@@ -142,21 +141,17 @@ alias killf "kill -s SIGKILL"
 # alias gdb="gdb -tui"
 alias gdbt "gdb -tui"
 
+set -l zrtr "sudo zerotier-cli"
 if fish_is_root_user
-    alias zt "zerotier-cli"
-    alias ztj "zerotier-cli join"
-    alias ztl "zerotier-cli leave"
-    alias ztln "zerotier-cli listnetworks"
-    alias ztlp "zerotier-cli listpeers"
-    alias zts "zerotier-cli status";
-else;
-    alias zt "sudo zerotier-cli"
-    alias ztj "sudo zerotier-cli join"
-    alias ztl "sudo zerotier-cli leave"
-    alias ztln "sudo zerotier-cli listnetworks"
-    alias ztlp "sudo zerotier-cli listpeers"
-    alias zts "sudo zerotier-cli status";
+    set zrtr "zerotier-cli"
 end
+
+alias zt "$zrtr"
+alias ztj "$zrtr join"
+alias ztl "$zrtr leave"
+alias ztln "$zrtr listnetworks"
+alias ztlp "$zrtr listpeers"
+alias zts "$zrtr status";
 
 which fx >/dev/null 2>&1 || alias fx=felix
 
@@ -196,23 +191,18 @@ alias pcd "podman-compose down"
 alias pcdf "podman compose down -t0 --remove-orphans"
 
 # docker aliases
-if fish_is_root_user
-    alias d "docker"
-    alias dr "docker run"
-    alias dri "docker run -it"
-    alias drie "docker run -it --entrypoint"
-    alias di "docker images"
-    alias drmi "docker rmi"
-    alias dpr "docker system prune"
-else
-    alias d "sudo docker"
-    alias dr "sudo docker run"
-    alias dri "sudo docker run -it"
-    alias drie "sudo docker run -it --entrypoint"
-    alias di "sudo docker images"
-    alias drmi "sudo docker rmi"
-    alias dpr "sudo docker system prune"
+set -l docker "sudo docker"
+if test -w /var/run/docker.sock
+    set docker "docker"
 end
+
+alias d "$docker"
+alias dr "$docker run"
+alias dri "$docker run -it"
+alias drie "$docker run -it --entrypoint"
+alias di "$docker images"
+alias drmi "$docker rmi"
+alias dpr "$docker system prune"
 
 # ykman aliases
 alias ykm "ykman"

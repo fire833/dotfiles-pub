@@ -68,8 +68,10 @@ alias gbv="git branch -v"
 alias gsh="git stash"
 alias gshp="git stash pop"
 alias gplo="git pull origin"
+alias gplu="git pull upstream"
 alias gplk="git pull kt"
 alias gpso="git push origin"
+alias gpsu="git push upstream"
 alias gpsk="git push kt"
 
 # Chezmoi aliases
@@ -101,19 +103,14 @@ alias nusd="npm update --save-dev"
 
 # Systemctl aliases
 alias ss="systemctl status"
-if [ "$(id -u)" == "0" ]; then
-    alias sr="systemctl restart"
-    alias srl="systemctl reload"
-    alias sd="systemctl daemon-reload"
-    alias st="systemctl start"
-    alias sp="systemctl stop"
-else
-    alias sr="sudo systemctl restart"
-    alias srl="sudo systemctl reload"
-    alias sd="sudo systemctl daemon-reload"
-    alias st="sudo systemctl start"
-    alias sp="sudo systemctl stop"
-fi
+_systemctl="sudo systemctl"
+[ "$(id -u)" == "0" ] && _systemctl="systemctl"
+alias sr="$_systemctl restart"
+alias srl="$_systemctl reload"
+alias sd="$_systemctl daemon-reload"
+alias st="$_systemctl start"
+alias sp="$_systemctl stop"
+unset _systemctl
 
 # Buildah aliases
 alias b="buildah"
@@ -157,21 +154,15 @@ alias killf="kill -s SIGKILL"
 # alias gdb="gdb -tui"
 alias gdbt="gdb -tui"
 
-if [ "$(id -u)" == "0" ]; then
-    alias zt="zerotier-cli"
-    alias ztj="zerotier-cli join"
-    alias ztl="zerotier-cli leave"
-    alias ztln="zerotier-cli listnetworks"
-    alias ztlp="zerotier-cli listpeers"
-    alias zts="zerotier-cli status"
-else
-    alias zt="sudo zerotier-cli"
-    alias ztj="sudo zerotier-cli join"
-    alias ztl="sudo zerotier-cli leave"
-    alias ztln="sudo zerotier-cli listnetworks"
-    alias ztlp="sudo zerotier-cli listpeers"
-    alias zts="sudo zerotier-cli status"
-fi
+_zt="sudo zerotier-cli"
+[ "$(id -u)" == "0" ] && _zt="zerotier-cli"
+alias zt="$_zt"
+alias ztj="$_zt join"
+alias ztl="$_zt leave"
+alias ztln="$_zt listnetworks"
+alias ztlp="$_zt listpeers"
+alias zts="$_zt status"
+unset _zt
 
 which fx >/dev/null 2>&1 || alias fx=felix
 
@@ -210,24 +201,17 @@ alias pcr="podman-compose run"
 alias pcd="podman-compose down"
 alias pcdf="podman compose down -t0 --remove-orphans"
 
+_docker="sudo docker"
+[ -w /var/run/docker.sock ] && _docker="docker"
 # docker aliases
-if [ "$(id -u)" == "0" ]; then
-    alias d="docker"
-    alias dr="docker run"
-    alias dri="docker run -it"
-    alias drie="docker run -it --entrypoint"
-    alias di="docker images"
-    alias drmi="docker rmi"
-    alias dpr="docker system prune"
-else
-    alias d="sudo docker"
-    alias dr="sudo docker run"
-    alias dri="sudo docker run -it"
-    alias drie="sudo docker run -it --entrypoint"
-    alias di="sudo docker images"
-    alias drmi="sudo docker rmi"
-    alias dpr="sudo docker system prune"
-fi
+alias d="$_docker"
+alias dr="$_docker run"
+alias dri="$_docker run -it"
+alias drie="$_docker run -it --entrypoint"
+alias di="$_docker images"
+alias drmi="$_docker rmi"
+alias dpr="$_docker system prune"
+unset _docker
 
 # ykman aliases
 alias ykm="ykman"
