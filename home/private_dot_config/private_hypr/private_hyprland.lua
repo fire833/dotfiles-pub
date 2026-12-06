@@ -40,7 +40,7 @@ local yellow = "rgb(EAE151)"
 local aqua   = "rgb(6DD6DA)"
 
 local browser = "brave"
-local editor  = "vscodium"
+local editor  = "codium"
 local term    = "alacritty"
 
 local mainMod  = "SUPER"
