@@ -132,6 +132,7 @@ hl.bind(mainMod  .. " + C",      hl.dsp.exec_cmd(editor))
 hl.bind(mainMod  .. " + B",      hl.dsp.exec_cmd(browser))
 hl.bind(mainMod  .. " + T",      hl.dsp.exec_cmd("tor-browser"))
 hl.bind(shiftMod .. " + S",      hl.dsp.exec_cmd("signal-desktop"))
+hl.bind(shiftMod .. " + F",      hl.dsp.exec_cmd("firefox"))
 hl.bind(shiftMod .. " + Q",      hl.dsp.window.close())                      -- was killactive
 hl.bind(shiftMod .. " + E",      hl.dsp.exit())                              -- was exit
 hl.bind(shiftMod .. " + V",      hl.dsp.window.float({ action = "toggle" })) -- was togglefloating
