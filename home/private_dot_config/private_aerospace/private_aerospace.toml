@@ -1,0 +1,135 @@
+
+# Reference: https://nikitabobko.github.io/AeroSpace/guide
+
+start-at-login = true
+
+# i3 doesn't normalize containers, so turn both normalizations off.
+# This is also what makes `split` (alt-h / alt-v) work.
+enable-normalization-flatten-containers = false
+enable-normalization-opposite-orientation-for-nested-containers = false
+
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# AeroSpace draws no borders or title bars. If you want the 1px i3-style border,
+# install JankyBorders (brew install FelixKratz/formulae/borders) and uncomment:
+# after-startup-command = [
+#     'exec-and-forget borders active_color=0xff454545 inactive_color=0xff111111 width=2.0'
+# ]
+
+[key-mapping]
+    preset = 'qwerty'
+
+# i3: gaps inner 5, gaps outer 7. i3 adds outer on top of inner at the screen
+# edge (5 + 7 = 12); AeroSpace's outer gap is measured from the edge directly.
+[gaps]
+    inner.horizontal = 5
+    inner.vertical   = 5
+    outer.left       = 12
+    outer.bottom     = 12
+    outer.top        = 12
+    outer.right      = 12
+
+# $mod (Super) is mapped to alt. cmd collides with too many macOS shortcuts
+# (cmd-c, cmd-v, cmd-w, cmd-f, cmd-s, cmd-a, cmd-h ...). To change it,
+# find-and-replace 'alt-' in this file.
+[mode.main.binding]
+    # Launchers
+    alt-enter   = 'exec-and-forget open -na Alacritty'
+    alt-c       = 'exec-and-forget open -a VSCodium'
+
+    # Lock screen (sleeps the display; locks if "require password" is set to immediately)
+    alt-l = 'exec-and-forget pmset displaysleepnow'
+
+    # Kill focused window
+    alt-shift-q = 'close'
+
+    # Change focus (j / k / i / ; as in the i3 config)
+    alt-j         = 'focus left'
+    alt-k         = 'focus down'
+    alt-i         = 'focus up'
+    alt-semicolon = 'focus right'
+
+    alt-left  = 'focus left'
+    alt-down  = 'focus down'
+    alt-up    = 'focus up'
+    alt-right = 'focus right'
+
+    # Move focused window (j / k / l / ; as in the i3 config)
+    alt-shift-j         = 'move left'
+    alt-shift-k         = 'move down'
+    alt-shift-l         = 'move up'
+    alt-shift-semicolon = 'move right'
+
+    alt-shift-left  = 'move left'
+    alt-shift-down  = 'move down'
+    alt-shift-up    = 'move up'
+    alt-shift-right = 'move right'
+
+    # Splits
+    alt-h = 'split horizontal'
+    alt-v = 'split vertical'
+
+    alt-f = 'fullscreen'
+
+    # Layouts: accordion is the closest thing to stacking / tabbed
+    alt-s = 'layout v_accordion'               # i3: layout stacking
+    alt-w = 'layout h_accordion'               # i3: layout tabbed
+    alt-e = 'layout tiles horizontal vertical' # i3: layout toggle split
+
+    # Toggle tiling / floating
+    alt-shift-space = 'layout floating tiling'
+
+    # No AeroSpace equivalent:
+    #   $mod+space  focus mode_toggle
+    #   $mod+a      focus parent
+    #   $mod+d      focus child
+
+    # Switch to workspace
+    alt-1 = 'workspace 1'
+    alt-2 = 'workspace 2'
+    alt-3 = 'workspace 3'
+    alt-4 = 'workspace 4'
+    alt-5 = 'workspace 5'
+    alt-6 = 'workspace 6'
+    alt-7 = 'workspace 7'
+    alt-8 = 'workspace 8'
+    alt-9 = 'workspace 9'
+    alt-0 = 'workspace 10'
+
+    # Move focused window to workspace
+    alt-shift-1 = 'move-node-to-workspace 1'
+    alt-shift-2 = 'move-node-to-workspace 2'
+    alt-shift-3 = 'move-node-to-workspace 3'
+    alt-shift-4 = 'move-node-to-workspace 4'
+    alt-shift-5 = 'move-node-to-workspace 5'
+    alt-shift-6 = 'move-node-to-workspace 6'
+    alt-shift-7 = 'move-node-to-workspace 7'
+    alt-shift-8 = 'move-node-to-workspace 8'
+    alt-shift-9 = 'move-node-to-workspace 9'
+    alt-shift-0 = 'move-node-to-workspace 10'
+
+    alt-tab       = 'workspace --wrap-around next'
+    alt-shift-tab = 'workspace --wrap-around prev'
+
+    # Reload config (also covers i3's $mod+Shift+r restart)
+    alt-shift-c = 'reload-config'
+    alt-shift-r = 'reload-config'
+
+    alt-r = 'mode resize'
+
+[mode.resize.binding]
+    j         = 'resize width -50'
+    k         = 'resize height +50'
+    l         = 'resize height -50'
+    semicolon = 'resize width +50'
+
+    left  = 'resize width -50'
+    down  = 'resize height +50'
+    up    = 'resize height -50'
+    right = 'resize width +50'
+
+    enter = 'mode main'
+    esc   = 'mode main'
+    alt-r = 'mode main'
+
