@@ -78,6 +78,9 @@ bindsym $mod+Return exec alacritty
 # start a new broswer
 bindsym $mod+b exec brave
 
+# start a new broswer
+bindsym $mod+Shift+f exec firefox
+
 # start tor
 bindsym $mod+t exec tor-browser
 
