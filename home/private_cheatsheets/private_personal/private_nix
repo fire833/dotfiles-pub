@@ -1,0 +1,8 @@
+
+# How to get the hash for a repo locally:
+
+nix flake prefetch gitlab:<org>/<repo>/<rev>
+
+# Rebuild and set boot partition
+sudo nixos-rebuild switch --flake <flake>
+
