@@ -19,6 +19,8 @@
 
 start-at-login = true
 
+config-version = 2
+
 # i3 doesn't normalize containers, so turn both normalizations off.
 # This is also what makes `split` (alt-h / alt-v) work.
 enable-normalization-flatten-containers = false
