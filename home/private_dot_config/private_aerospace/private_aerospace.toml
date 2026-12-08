@@ -52,7 +52,7 @@ default-root-container-orientation = 'auto'
 [mode.main.binding]
     # Launchers
     alt-enter     = 'exec-and-forget open -na Alacritty'
-    alt-shift-f   = 'exec-and-forget firefox'
+    alt-shift-f   = 'exec-and-forget open -na firefox'
     alt-c         = 'exec-and-forget open -a VSCodium'
 
     # Lock screen (sleeps the display; locks if "require password" is set to immediately)
