@@ -39,6 +39,7 @@
       "Bash(sudo *)",
       "Bash(dua *)",
       "Bash(nixos-*)",
+      "Bash(virsh *)",
       "Read(~/.ssh/**)",
       "Edit(~/.ssh/**)",
       "Bash(cat *.ssh/**)",
@@ -199,7 +200,7 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     }
   },
   "autoMemoryDirectory": "~/.claude/memory",
