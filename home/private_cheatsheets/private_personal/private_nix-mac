@@ -8,3 +8,6 @@ curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh
 # Install from a flake
 sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild --extra-experimental-features 'nix-command flakes' -- switch --flake .#yourflake
 
+# Manual for all the available options
+https://nix-darwin.github.io/nix-darwin/manual/
+
