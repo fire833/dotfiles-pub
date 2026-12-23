@@ -1,0 +1,10 @@
+
+# Install nix initially
+curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh
+
+# you will probably want to run sudo visudo and increase timeout so you
+# don't have to put in your password 500 times for the above command.
+
+# Install from a flake
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild --extra-experimental-features 'nix-command flakes' -- switch --flake .#yourflake
+
