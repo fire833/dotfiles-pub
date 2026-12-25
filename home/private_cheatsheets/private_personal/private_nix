@@ -20,3 +20,20 @@ nix build .#nixosConfigurations.myiso.config.system.build.isoImage
 # remote flake: no checkout required
 nix build github:owner/repo#nixosConfigurations.myiso.config.system.build.isoImage
 
+### Steps for installing on a new system
+
+# Generate hw config
+sudo nixos-generate-config --no-filesystems --show-hardware-config
+
+# Run disko
+sudo disko --mode destroy,format,mount --flake .#system
+
+# Now, can install, but may need to deal with sops in the intermediate
+sudo nixos-install --flake .#system --no-root-passwd
+
+# Set password in the rootfs
+sudo nixos-enter --root <mountpoint> -c 'passwd YOURUSER'
+
+# Check for boot, reboot
+efibootmgr -v; reboot
+
